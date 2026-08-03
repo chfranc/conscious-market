@@ -1,0 +1,103 @@
+{
+  "_docs": "Cada vendedor es un bloque. Para sumar uno: copiá un bloque, completá sus datos y productos, y hacé commit. whatsapp: número con código de país sin +. payment_link: opcional (MercadoPago u otro). Los handles de IG de este archivo son de EJEMPLO — reemplazar por cuentas reales.",
+  "categories": [
+    { "id": "cobre", "name": "Cobre", "emoji": "🥉" },
+    { "id": "hongos", "name": "Hongos funcionales", "emoji": "🍄" },
+    { "id": "agua", "name": "Filtros de agua", "emoji": "💧" },
+    { "id": "energia", "name": "Orgonita y energéticos", "emoji": "🔮" },
+    { "id": "organico", "name": "Alimentos orgánicos", "emoji": "🥚" },
+    { "id": "otros", "name": "Otros", "emoji": "🌿" }
+  ],
+  "vendors": [
+    {
+      "id": "cobre-andino",
+      "name": "Cobre Andino",
+      "ig": "cobre.andino.demo",
+      "whatsapp": "5491100000001",
+      "category": "cobre",
+      "location": "Buenos Aires",
+      "bio": "Utensilios de cobre puro hechos a mano: vasos, botellas y cubiertos.",
+      "payment_link": "",
+      "products": [
+        { "name": "Vaso de cobre martillado 500ml", "price": 28000, "emoji": "🥉", "desc": "Cobre puro, interior sin recubrimiento." },
+        { "name": "Botella de cobre 950ml", "price": 55000, "emoji": "🍶", "desc": "Tapa a rosca, cobre 99.7%." },
+        { "name": "Set cubiertos x4", "price": 42000, "emoji": "🍴", "desc": "Tenedor, cuchillo, cuchara y cucharita." }
+      ]
+    },
+    {
+      "id": "hongos-sur",
+      "name": "Hongos del Sur",
+      "ig": "hongos.delsur.demo",
+      "whatsapp": "5491100000002",
+      "category": "hongos",
+      "location": "El Bolsón",
+      "bio": "Hongos funcionales cultivados y deshidratados: melena de león, cordyceps y reishi.",
+      "payment_link": "",
+      "products": [
+        { "name": "Melena de león en polvo 100g", "price": 24000, "emoji": "🦁", "desc": "Hericium erinaceus deshidratado y molido." },
+        { "name": "Extracto de reishi 30ml", "price": 19500, "emoji": "🍄", "desc": "Doble extracción, gotero." },
+        { "name": "Cordyceps en cápsulas x60", "price": 26000, "emoji": "💊", "desc": "Cordyceps militaris cultivado." }
+      ]
+    },
+    {
+      "id": "agua-viva",
+      "name": "Agua Viva Filtros",
+      "ig": "aguaviva.filtros.demo",
+      "whatsapp": "5491100000003",
+      "category": "agua",
+      "location": "Córdoba",
+      "bio": "Filtros de agua por gravedad con carbón activado y cerámica.",
+      "payment_link": "",
+      "products": [
+        { "name": "Filtro de gravedad 8L", "price": 145000, "emoji": "💧", "desc": "Doble vela cerámica + carbón activado." },
+        { "name": "Vela de repuesto cerámica", "price": 22000, "emoji": "🕯️", "desc": "Compatible con sistemas de gravedad estándar." },
+        { "name": "Filtro de ducha", "price": 38000, "emoji": "🚿", "desc": "KDF + carbón, reduce cloro." }
+      ]
+    },
+    {
+      "id": "orgon-arte",
+      "name": "Orgón Arte",
+      "ig": "orgon.arte.demo",
+      "whatsapp": "5491100000004",
+      "category": "energia",
+      "location": "Rosario",
+      "bio": "Piezas de orgonita artesanales: pirámides, colgantes y placas.",
+      "payment_link": "",
+      "products": [
+        { "name": "Pirámide de orgonita 9cm", "price": 32000, "emoji": "🔺", "desc": "Cuarzo, virutas de metal y resina." },
+        { "name": "Colgante de orgonita", "price": 15000, "emoji": "📿", "desc": "Con cuarzo rosa o amatista." },
+        { "name": "Placa para cargar agua", "price": 27000, "emoji": "🔮", "desc": "Base de 12cm con espiral de cobre." }
+      ]
+    },
+    {
+      "id": "huerta-libre",
+      "name": "Huerta Libre",
+      "ig": "huerta.libre.demo",
+      "whatsapp": "5491100000005",
+      "category": "organico",
+      "location": "Luján",
+      "bio": "Bolsones agroecológicos de estación, huevos de gallinas libres y frutas sin agroquímicos.",
+      "payment_link": "",
+      "products": [
+        { "name": "Bolsón de verduras de estación", "price": 18000, "emoji": "🥬", "desc": "8-10 variedades agroecológicas, 6kg aprox." },
+        { "name": "Huevos de campo x30", "price": 12500, "emoji": "🥚", "desc": "Gallinas libres, alimentación natural." },
+        { "name": "Frutas de estación 3kg", "price": 14000, "emoji": "🍎", "desc": "Sin agroquímicos, según cosecha." }
+      ]
+    },
+    {
+      "id": "alma-natural",
+      "name": "Alma Natural",
+      "ig": "alma.natural.demo",
+      "whatsapp": "5491100000006",
+      "category": "otros",
+      "location": "Buenos Aires",
+      "bio": "Cosmética natural, aceites esenciales y velas de cera de abeja.",
+      "payment_link": "",
+      "products": [
+        { "name": "Desodorante natural en crema", "price": 9500, "emoji": "🌿", "desc": "Sin aluminio, aceite de coco y bicarbonato." },
+        { "name": "Vela de cera de abeja", "price": 11000, "emoji": "🕯️", "desc": "100% cera pura, pabilo de algodón." },
+        { "name": "Aceite esencial de lavanda 10ml", "price": 13500, "emoji": "💜", "desc": "Destilación artesanal." }
+      ]
+    }
+  ]
+}

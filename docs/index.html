@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado Consciente — tiendas naturales de Instagram</title>
+<style>
+  :root {
+    --bg: #faf8f4; --surface: #ffffff; --border: #e7e2d8;
+    --ink: #2b2a26; --ink-2: #6b675e; --ink-3: #9a958a;
+    --accent: #4a7c59; --accent-soft: #eef3ef;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.55; font-size: 14px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+  .logo { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .logo span { color: var(--accent); }
+  .cart-btn { background: var(--accent); color: #fff; border: none; border-radius: 99px; padding: 8px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .cart-btn .n { background: rgba(255,255,255,.25); border-radius: 99px; padding: 1px 8px; margin-left: 6px; font-variant-numeric: tabular-nums; }
+
+  .hero { padding: 40px 0 8px; }
+  .hero h1 { font-size: clamp(24px, 4.5vw, 34px); font-weight: 700; letter-spacing: -0.02em; max-width: 640px; line-height: 1.2; }
+  .hero p { color: var(--ink-2); margin-top: 8px; max-width: 560px; }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 22px 0 6px; position: sticky; top: 57px; background: var(--bg); z-index: 10; }
+  .search { flex: 1; min-width: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 8px 16px; font-size: 13.5px; color: var(--ink); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chipf { border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 99px; padding: 6px 13px; font-size: 12.5px; cursor: pointer; }
+  .chipf.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .vendor { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 22px 0; overflow: hidden; }
+  .v-head { padding: 18px 20px 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; border-bottom: 1px solid var(--border); }
+  .v-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .v-meta { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+  .v-bio { font-size: 13px; color: var(--ink-2); margin-top: 6px; max-width: 640px; }
+  .v-links { display: flex; gap: 8px; align-items: center; }
+  .v-links a { font-size: 12.5px; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 99px; padding: 5px 13px; }
+  .v-links a:hover { background: var(--accent-soft); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--border); }
+  .prod { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .p-emoji { font-size: 30px; line-height: 1; }
+  .p-name { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+  .p-desc { font-size: 12px; color: var(--ink-3); flex: 1; }
+  .p-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .p-price { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .add { background: var(--accent-soft); color: var(--accent); border: none; border-radius: 8px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .add:hover { background: var(--accent); color: #fff; }
+
+  .empty { color: var(--ink-3); padding: 40px 0; text-align: center; }
+
+  .join { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin: 40px 0; }
+  .join b { font-weight: 700; }
+  .join p { color: var(--ink-2); font-size: 13px; max-width: 700px; margin-top: 4px; }
+  .join a { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); padding: 20px 0 44px; font-size: 12px; color: var(--ink-3); }
+  footer .wrap { max-width: 1060px; }
+
+  /* cart drawer */
+  .overlay { position: fixed; inset: 0; background: rgba(43,42,38,.35); display: none; z-index: 30; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--surface); border-left: 1px solid var(--border); z-index: 31; display: none; flex-direction: column; }
+  .d-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .d-head b { font-size: 15px; }
+  .d-close { background: none; border: none; font-size: 20px; color: var(--ink-3); cursor: pointer; }
+  .d-body { flex: 1; overflow-y: auto; padding: 14px 20px; }
+  .d-vendor { margin-bottom: 22px; }
+  .d-vname { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .d-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .d-item .nm { flex: 1; }
+  .qty { display: flex; align-items: center; gap: 8px; }
+  .qty button { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border); background: none; cursor: pointer; color: var(--ink-2); }
+  .qty span { min-width: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+  .d-total { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; padding: 10px 0 4px; }
+  .wa-btn { display: block; text-align: center; background: var(--accent); color: #fff; border-radius: 10px; padding: 10px; font-size: 13.5px; font-weight: 600; text-decoration: none; margin-top: 8px; }
+  .pay-link { display: block; text-align: center; font-size: 12px; color: var(--accent); margin-top: 6px; }
+  .d-empty { color: var(--ink-3); text-align: center; padding: 40px 0; font-size: 13px; }
+  .d-note { font-size: 11.5px; color: var(--ink-3); padding: 12px 20px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo"><span>◉</span> Mercado Consciente</div>
+    <button class="cart-btn" onclick="openCart()">Pedido<span class="n" id="cart-n">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Las tiendas naturales de Instagram, en un solo lugar.</h1>
+    <p>Productores y artesanos que venden por IG: cobre, hongos funcionales, filtros de agua,
+    orgonita, alimentos agroecológicos y más. Armá tu pedido y les llega directo por WhatsApp.</p>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="q" placeholder="Buscar producto o tienda…" oninput="render()">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="vendors"></div>
+
+  <section class="join">
+    <b>¿Vendés por Instagram?</b>
+    <p>Sumá tu tienda gratis: mandá tus productos, precios, IG y WhatsApp y aparecés acá.
+    Escribinos por <a href="#" id="join-link">WhatsApp</a> o abrí un pull request en
+    <a href="https://github.com/chfranc/conscious-market">GitHub</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Mercado Consciente conecta compradores con vendedores independientes de Instagram. Cada tienda
+    gestiona sus propios pedidos, precios, envíos y pagos por WhatsApp. Los productos y descripciones
+    son responsabilidad de cada vendedor. Tiendas actuales: datos de ejemplo.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head"><b>Tu pedido</b><button class="d-close" onclick="closeCart()">×</button></div>
+  <div class="d-body" id="d-body"></div>
+  <div class="d-note">El pedido se envía por WhatsApp a cada tienda por separado — cada una coordina
+  pago y entrega con vos.</div>
+</aside>
+
+<script>
+let DATA = null, CART = {};
+const $ = (s) => document.querySelector(s);
+const fmt = (v) => "$" + Number(v).toLocaleString("es-AR");
+const KEY = "mc-cart-v1";
+let activeCat = "";
+
+function loadCart() { try { CART = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { CART = {}; } }
+function saveCart() { localStorage.setItem(KEY, JSON.stringify(CART)); updateBadge(); }
+function cartCount() { return Object.values(CART).reduce((a, v) => a + Object.values(v).reduce((x, q) => x + q, 0), 0); }
+function updateBadge() { $("#cart-n").textContent = cartCount(); }
+
+function addItem(vid, idx) {
+  CART[vid] = CART[vid] || {};
+  CART[vid][idx] = (CART[vid][idx] || 0) + 1;
+  saveCart();
+  openCart();
+}
+function changeQty(vid, idx, d) {
+  if (!CART[vid]) return;
+  CART[vid][idx] = (CART[vid][idx] || 0) + d;
+  if (CART[vid][idx] <= 0) delete CART[vid][idx];
+  if (!Object.keys(CART[vid]).length) delete CART[vid];
+  saveCart();
+  renderCart();
+}
+function openCart() { $("#overlay").style.display = "block"; $("#drawer").style.display = "flex"; renderCart(); }
+function closeCart() { $("#overlay").style.display = "none"; $("#drawer").style.display = "none"; }
+
+function waLink(vendor, items) {
+  const lines = items.map(([p, q]) => `• ${q}x ${p.name} — ${fmt(p.price * q)}`);
+  const total = items.reduce((a, [p, q]) => a + p.price * q, 0);
+  const msg = `Hola ${vendor.name}! Quiero hacer este pedido desde Mercado Consciente:\n\n${lines.join("\n")}\n\nTotal: ${fmt(total)}\n\n¿Cómo coordinamos pago y entrega?`;
+  return `https://wa.me/${vendor.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+
+function renderCart() {
+  const body = $("#d-body");
+  const vids = Object.keys(CART);
+  if (!vids.length) { body.innerHTML = `<div class="d-empty">Todavía no agregaste productos.</div>`; return; }
+  body.innerHTML = vids.map(vid => {
+    const vendor = DATA.vendors.find(v => v.id === vid);
+    if (!vendor) return "";
+    const items = Object.entries(CART[vid]).map(([idx, q]) => [vendor.products[idx], q, idx]);
+    const total = items.reduce((a, [p, q]) => a + p.price * q, 0);
+    return `<div class="d-vendor">
+      <div class="d-vname">${vendor.name}</div>
+      ${items.map(([p, q, idx]) => `<div class="d-item">
+        <span class="nm">${p.name}</span>
+        <span class="qty">
+          <button onclick="changeQty('${vid}', ${idx}, -1)">−</button><span>${q}</span>
+          <button onclick="changeQty('${vid}', ${idx}, 1)">+</button>
+        </span>
+        <span>${fmt(p.price * q)}</span>
+      </div>`).join("")}
+      <div class="d-total"><span>Total ${vendor.name}</span><span>${fmt(total)}</span></div>
+      <a class="wa-btn" target="_blank" rel="noopener" href="${waLink(vendor, items.map(([p, q]) => [p, q]))}">Pedir por WhatsApp</a>
+      ${vendor.payment_link ? `<a class="pay-link" target="_blank" rel="noopener" href="${vendor.payment_link}">o pagar online →</a>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function render() {
+  const q = ($("#q").value || "").toLowerCase();
+  $("#chips").innerHTML = [{id: "", name: "Todo", emoji: "✦"}].concat(DATA.categories).map(c =>
+    `<button class="chipf ${activeCat === c.id ? "active" : ""}" onclick="activeCat='${c.id}';render()">${c.emoji} ${c.name}</button>`).join("");
+  const vendors = DATA.vendors.filter(v => {
+    if (activeCat && v.category !== activeCat) return false;
+    if (!q) return true;
+    return v.name.toLowerCase().includes(q) || v.bio.toLowerCase().includes(q)
+      || v.products.some(p => (p.name + " " + p.desc).toLowerCase().includes(q));
+  });
+  $("#vendors").innerHTML = vendors.length ? vendors.map(v => {
+    const cat = DATA.categories.find(c => c.id === v.category) || {};
+    const prods = v.products.map((p, idx) => {
+      if (q && !(p.name + " " + p.desc + v.name + v.bio).toLowerCase().includes(q)) return "";
+      return `<div class="prod">
+        <div class="p-emoji">${p.emoji || "🌿"}</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-desc">${p.desc || ""}</div>
+        <div class="p-row"><span class="p-price">${fmt(p.price)}</span>
+          <button class="add" onclick="addItem('${v.id}', ${idx})">Agregar</button></div>
+      </div>`;
+    }).join("");
+    return `<section class="vendor">
+      <div class="v-head">
+        <div>
+          <div class="v-name">${v.name}</div>
+          <div class="v-meta">${cat.emoji || ""} ${cat.name || ""} · ${v.location}</div>
+          <div class="v-bio">${v.bio}</div>
+        </div>
+        <div class="v-links">
+          <a href="https://instagram.com/${v.ig}" target="_blank" rel="noopener">@${v.ig}</a>
+          <a href="https://wa.me/${v.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="grid">${prods}</div>
+    </section>`;
+  }).join("") : `<div class="empty">No encontramos tiendas ni productos con esa búsqueda.</div>`;
+  updateBadge();
+}
+
+fetch("vendors.json").then(r => r.json()).then(d => { DATA = d; loadCart(); render(); });
+</script>
+</body>
+</html>
